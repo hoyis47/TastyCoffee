@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>카페 오는 길 - Tasty Coffee</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="topbar">
+            <div class="logo"><a href="home.html">TASTY COFFEE</a></div>
+            <button class="menu-toggle" type="button" aria-label="메뉴 열기">☰</button>
+            <nav class="nav-links">
+                <a href="home.html">홈</a>
+                <a href="story.html">Tasty Story</a>
+                <a href="menu.html">메뉴 소개</a>
+                <a href="news.html">매장 소식</a>
+                <a href="map.html" class="active">카페 오는 길</a>
+                <a href="center.html">고객 센터</a>
+            </nav>
+            <nav class="mobile-menu is-hidden" aria-label="모바일 메뉴">
+                <a href="home.html">홈</a>
+                <a href="story.html">Tasty Story</a>
+                <a href="menu.html">메뉴 소개</a>
+                <a href="news.html">매장 소식</a>
+                <a href="map.html" class="active">카페 오는 길</a>
+                <a href="center.html">고객 센터</a>
+            </nav>
+        </header>
+
+        <main class="content-card">
+            <h2>카페 오는 길</h2>
+            <p class="info-text">오산대학교 인근에 위치한 Tasty Coffee입니다.</p>
+            <iframe
+                src="https://maps.google.com/maps?q=오산대학교&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                allowfullscreen=""
+                loading="lazy">
+            </iframe>
+            <p class="info-text">주소 : 경기도 오산시 청학로 45 (오산대학교)</p>
+        </main>
+
+        <footer class="footer">
+            회사이름: 주식회사 Tasty · 서울 강남구 강남대로 · 연락처: 02)2222-3333
+        </footer>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const toggle = document.querySelector('.menu-toggle');
+            const mobileMenu = document.querySelector('.mobile-menu');
+
+            if (toggle && mobileMenu) {
+                toggle.addEventListener('click', () => {
+                    const isHidden = mobileMenu.classList.toggle('is-hidden');
+                    toggle.setAttribute('aria-expanded', String(!isHidden));
+                    toggle.textContent = isHidden ? '☰' : '✕';
+                });
+            }
+        });
+    </script>
+</body>
+</html>

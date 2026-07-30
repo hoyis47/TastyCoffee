@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daily Story - Tasty Coffee</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="topbar">
+            <div class="logo"><a href="home.html">TASTY COFFEE</a></div>
+            <button class="menu-toggle" type="button" aria-label="메뉴 열기">☰</button>
+            <nav class="nav-links">
+                <a href="home.html">홈</a>
+                <a href="story.html" class="active">Tasty Story</a>
+                <a href="menu.html">메뉴 소개</a>
+                <a href="news.html">매장 소식</a>
+                <a href="map.html">카페 오는 길</a>
+                <a href="center.html">고객 센터</a>
+            </nav>
+            <nav class="mobile-menu is-hidden" aria-label="모바일 메뉴">
+                <a href="home.html">홈</a>
+                <a href="story.html" class="active">Tasty Story</a>
+                <a href="menu.html">메뉴 소개</a>
+                <a href="news.html">매장 소식</a>
+                <a href="map.html">카페 오는 길</a>
+                <a href="center.html">고객 센터</a>
+            </nav>
+        </header>
+
+        <main class="content-card">
+            <h2>카페의 이야기</h2>
+            <p>따뜻한 바람과 향긋한 커피 향이 어우러지는 공간에서, 우리만의 이야기를 나누고 있습니다.</p>
+            <div class="intro-grid">
+                <div class="highlight">
+                    <h3>매일 다른 특별함</h3>
+                    <p>아침에는 신선한 빵과 커피로 하루를 시작하고, 저녁에는 조용한 대화와 함께 힐링하는 공간입니다.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const toggle = document.querySelector('.menu-toggle');
+            const mobileMenu = document.querySelector('.mobile-menu');
+
+            if (toggle && mobileMenu) {
+                toggle.addEventListener('click', () => {
+                    const isHidden = mobileMenu.classList.toggle('is-hidden');
+                    toggle.setAttribute('aria-expanded', String(!isHidden));
+                    toggle.textContent = isHidden ? '☰' : '✕';
+                });
+            }
+        });
+    </script>
+</body>
+</html>

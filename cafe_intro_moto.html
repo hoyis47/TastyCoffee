@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Today's Coffee</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="intro-page">
+    <div class="page-shell">
+        <div class="intro-card" id="introCard">
+            <h1>Today's Coffee</h1>
+            <div class="coffee">☕</div>
+            <p>
+                오늘 배운 <strong>HTML</strong>과
+                <strong>CSS</strong>를 이용하여
+                감성적인 카페 웹사이트를 완성해보았습니다.
+            </p>
+
+            <hr>
+
+            <p>
+                다음 화면에서는<br>
+                따뜻한 커피와 여유로운 분위기의 카페를 만나볼 수 있습니다.
+            </p>
+
+            <a href="home.html" class="btn">
+                카페 홈페이지 보기 →
+            </a>
+
+            <div class="progress-wrap" aria-hidden="true">
+                <div class="progress-bar"></div>
+            </div>
+
+            <div class="notice">
+                ☕ 3초 후 자동으로 이동합니다.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const card = document.getElementById('introCard');
+        setTimeout(() => card.classList.add('is-exiting'), 3000);
+        setTimeout(() => window.location.href = 'home.html', 3600);
+    </script>
+</body>
+</html>

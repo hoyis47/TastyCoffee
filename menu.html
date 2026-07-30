@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Menu - Tasty Coffee</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="topbar">
+            <div class="logo"><a href="home.html">TASTY COFFEE</a></div>
+            <button class="menu-toggle" type="button" aria-label="메뉴 열기">☰</button>
+            <nav class="nav-links">
+                <a href="home.html">홈</a>
+                <a href="story.html">Tasty Story</a>
+                <a href="menu.html" class="active">메뉴 소개</a>
+                <a href="news.html">매장 소식</a>
+                <a href="map.html">카페 오는 길</a>
+                <a href="center.html">고객 센터</a>
+            </nav>
+            <nav class="mobile-menu is-hidden" aria-label="모바일 메뉴">
+                <a href="home.html">홈</a>
+                <a href="story.html">Tasty Story</a>
+                <a href="menu.html" class="active">메뉴 소개</a>
+                <a href="news.html">매장 소식</a>
+                <a href="map.html">카페 오는 길</a>
+                <a href="center.html">고객 센터</a>
+            </nav>
+        </header>
+
+        <main class="content-card">
+            <h2>메뉴 소개</h2>
+            <div class="card-list">
+                <article>
+                    <h3>커피</h3>
+                    <ul>
+                        <li>아메리카노</li>
+                        <li>카페라떼</li>
+                        <li>카라멜 마끼아또</li>
+                        <li>헤이즐넛 라떼</li>
+                    </ul>
+                </article>
+                <article>
+                    <h3>디저트</h3>
+                    <ol>
+                        <li>커스터드</li>
+                        <li>크림치즈</li>
+                        <li>크로와상 와플</li>
+                        <li>티라미수</li>
+                    </ol>
+                </article>
+                <article>
+                    <h3>시그니처</h3>
+                    <p>고소한 바닐라 크림과 따뜻한 원두 향이 어우러진 시즌 메뉴를 즐겨보세요.</p>
+                </article>
+            </div>
+        </main>
+
+        <footer class="footer">
+            회사이름: 주식회사 Tasty · 서울 강남구 강남대로 · 연락처: 02)2222-3333
+        </footer>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const toggle = document.querySelector('.menu-toggle');
+            const mobileMenu = document.querySelector('.mobile-menu');
+
+            if (toggle && mobileMenu) {
+                toggle.addEventListener('click', () => {
+                    const isHidden = mobileMenu.classList.toggle('is-hidden');
+                    toggle.setAttribute('aria-expanded', String(!isHidden));
+                    toggle.textContent = isHidden ? '☰' : '✕';
+                });
+            }
+        });
+    </script>
+</body>
+</html>

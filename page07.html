@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS 기본 - Tasty Coffee</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="logo"><a href="home.html">TASTY COFFEE</a></div>
+      <button class="menu-toggle" type="button" aria-label="메뉴 열기">☰</button>
+      <nav class="nav-links">
+        <a href="home.html">홈</a>
+        <a href="story.html">Tasty Story</a>
+        <a href="menu.html">메뉴 소개</a>
+      </nav>
+      <nav class="mobile-menu is-hidden" aria-label="모바일 메뉴">
+        <a href="home.html">홈</a>
+        <a href="story.html">Tasty Story</a>
+        <a href="menu.html">메뉴 소개</a>
+      </nav>
+    </header>
+
+    <main class="content-card">
+      <h2>CSS 기본 학습 페이지</h2>
+      <p>이 페이지도 같은 카페 스타일의 반응형 레이아웃으로 정리했습니다.</p>
+      <div class="card-list">
+        <article>
+          <h3>스타일의 기본</h3>
+          <p>선택자, 속성, 값의 조합으로 웹 페이지를 꾸밀 수 있습니다.</p>
+        </article>
+        <article>
+          <h3>반응형 레이아웃</h3>
+          <p>화면 크기에 따라 레이아웃이 자연스럽게 바뀌도록 구성했습니다.</p>
+        </article>
+      </div>
+    </main>
+  </div>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const toggle = document.querySelector('.menu-toggle');
+      const mobileMenu = document.querySelector('.mobile-menu');
+
+      if (toggle && mobileMenu) {
+        toggle.addEventListener('click', () => {
+          const isHidden = mobileMenu.classList.toggle('is-hidden');
+          toggle.setAttribute('aria-expanded', String(!isHidden));
+          toggle.textContent = isHidden ? '☰' : '✕';
+        });
+      }
+    });
+  </script>
+</body>
+</html>
